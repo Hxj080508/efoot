@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>金币计划 · 实况攒金币</title>
+<meta name="theme-color" content="#060a0c" />
+<meta name="description" content="实况足球金币计划：每日录入、日均统计、达标预测与进度反馈。" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="金币计划" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">EF</div>
+      <div class="topbar-titles">
+        <div class="logo-title">金币计划</div>
+        <button class="plan-chip" id="planChip" type="button">
+          <span class="plan-chip-name" id="planChipName">未选择计划</span>
+          <span class="plan-chip-caret">▾</span>
+        </button>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnMore" type="button" aria-label="更多">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="main" id="main">
+    <section class="view" id="view-overview" data-view="overview"></section>
+    <section class="view" id="view-records" data-view="records"></section>
+    <section class="view" id="view-trend" data-view="trend"></section>
+    <section class="view" id="view-plans" data-view="plans"></section>
+  </main>
+
+  <button class="fab" id="btnFab" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+    <span>记录金币</span>
+  </button>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-active" data-view="overview" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>
+      <span>概览</span>
+    </button>
+    <button class="tab" data-view="records" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>明细</span>
+    </button>
+    <button class="tab" data-view="trend" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>
+      <span>趋势</span>
+    </button>
+    <button class="tab" data-view="plans" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+      <span>计划</span>
+    </button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- 录入金币 -->
+<section class="sheet" id="sheet-entry" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="sheet-head">
+    <div>
+      <div class="kicker">DAILY RECORD</div>
+      <h2 class="sheet-title" id="entryTitle">记录当前金币</h2>
+    </div>
+    <button class="icon-btn" type="button" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="entry-total">
+    <div class="entry-total-label">当前总金币</div>
+    <div class="entry-total-value" id="entryValue">0</div>
+    <div class="entry-hint" id="entryHint"></div>
+  </div>
+
+  <div class="keypad" id="keypad">
+    <button type="button" data-k="1">1</button>
+    <button type="button" data-k="2">2</button>
+    <button type="button" data-k="3">3</button>
+    <button type="button" data-k="4">4</button>
+    <button type="button" data-k="5">5</button>
+    <button type="button" data-k="6">6</button>
+    <button type="button" data-k="7">7</button>
+    <button type="button" data-k="8">8</button>
+    <button type="button" data-k="9">9</button>
+    <button type="button" class="k-fn" data-k="del" aria-label="退格">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H9l-5 6 5 6h11z"/><path d="M13 10l4 4M17 10l-4 4"/></svg>
+    </button>
+    <button type="button" data-k="0">0</button>
+    <button type="button" class="k-fn" data-k="000">000</button>
+  </div>
+
+  <div class="entry-date">
+    <div class="seg" id="entryDateSeg">
+      <button type="button" class="seg-btn is-active" data-day="today">今天</button>
+      <button type="button" class="seg-btn" data-day="custom">补录</button>
+    </div>
+    <input type="date" id="entryDate" class="date-input" />
+  </div>
+
+  <div class="sheet-foot">
+    <button class="btn-ghost" type="button" data-close>取消</button>
+    <button class="btn-primary" type="button" id="entrySave">保存记录</button>
+  </div>
+</section>
+
+<!-- 新建 / 编辑计划 -->
+<section class="sheet" id="sheet-plan" role="dialog" aria-modal="true" aria-labelledby="planFormTitle">
+  <div class="sheet-head">
+    <div>
+      <div class="kicker">PLAN SETUP</div>
+      <h2 class="sheet-title" id="planFormTitle">新建攒金币计划</h2>
+    </div>
+    <button class="icon-btn" type="button" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="form">
+    <label class="field">
+      <span class="field-label">计划名称</span>
+      <input type="text" id="fName" maxlength="24" placeholder="例如：周年庆抽卡" autocomplete="off" />
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">起始日期</span>
+        <input type="date" id="fStart" />
+      </label>
+      <label class="field">
+        <span class="field-label">截止日期</span>
+        <input type="date" id="fDeadline" />
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">起始金币（基数）</span>
+        <input type="number" id="fBase" inputmode="numeric" min="0" step="1" placeholder="0" />
+      </label>
+      <label class="field">
+        <span class="field-label">目标金币</span>
+        <input type="number" id="fTarget" inputmode="numeric" min="0" step="1" placeholder="0" />
+      </label>
+    </div>
+
+    <div class="form-hint" id="fHint"></div>
+  </div>
+
+  <div class="sheet-foot">
+    <button class="btn-ghost" type="button" data-close>取消</button>
+    <button class="btn-primary" type="button" id="planSave">创建计划</button>
+  </div>
+</section>
+
+<!-- 切换计划 -->
+<section class="sheet" id="sheet-switch" role="dialog" aria-modal="true" aria-label="切换计划">
+  <div class="sheet-head">
+    <div>
+      <div class="kicker">PLANS</div>
+      <h2 class="sheet-title">切换计划</h2>
+    </div>
+    <button class="icon-btn" type="button" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="switch-list" id="switchList"></div>
+  <div class="sheet-foot">
+    <button class="btn-primary" type="button" id="switchNew">＋ 新建计划</button>
+  </div>
+</section>
+
+<!-- 更多 -->
+<section class="sheet" id="sheet-more" role="dialog" aria-modal="true" aria-label="更多操作">
+  <div class="sheet-head">
+    <div>
+      <div class="kicker">TOOLS</div>
+      <h2 class="sheet-title">更多</h2>
+    </div>
+    <button class="icon-btn" type="button" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="menu-list">
+    <button class="menu-item" type="button" data-action="export">
+      <span class="menu-ico">↓</span>
+      <span class="menu-txt"><b>导出备份</b><em>保存为 JSON 文件</em></span>
+    </button>
+    <button class="menu-item" type="button" data-action="import">
+      <span class="menu-ico">↑</span>
+      <span class="menu-txt"><b>导入备份</b><em>从 JSON 文件恢复，重复记录自动去重</em></span>
+    </button>
+    <button class="menu-item" type="button" data-action="demo">
+      <span class="menu-ico">✦</span>
+      <span class="menu-txt"><b>载入示例数据</b><em>快速体验图表与统计</em></span>
+    </button>
+    <button class="menu-item" type="button" data-action="help">
+      <span class="menu-ico">?</span>
+      <span class="menu-txt"><b>使用说明</b><em>统计口径与计算方式</em></span>
+    </button>
+  </div>
+  <input type="file" id="importInput" accept="application/json,.json" hidden />
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
