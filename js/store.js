@@ -271,8 +271,9 @@
     var achieved = lastValue >= target;
     var overDays = dToDeadline < 0;
 
-    var progressRaw = target > base
-      ? (lastValue - base) / (target - base)
+    /* 进度 = 当前金币 / 目标金币（不扣基数） */
+    var progressRaw = target > 0
+      ? lastValue / target
       : (achieved ? 1 : 0);
     var progress = U.clamp(progressRaw, 0, 1);
     var progressPct = Math.round(progressRaw * 1000) / 10;

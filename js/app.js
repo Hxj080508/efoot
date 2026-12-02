@@ -112,7 +112,7 @@
       " · 截止 " + U.fmtDate(s.plan.deadline) + "</div>" +
       '<div class="bar"><div class="bar-fill" style="width:' + (s.progress * 100).toFixed(2) + '%"></div>' +
       '<div class="bar-ticks"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div></div>' +
-      '<div class="hero-meta"><span>完成度 <b>' + pct + "%</b></span><span>还差 <b>" + gapTxt + "</b> 金币</span></div>" +
+      '<div class="hero-meta"><span>目标达成 <b>' + pct + "%</b></span><span>还差 <b>" + gapTxt + "</b> 金币</span></div>" +
       '<div class="hero-foot">' +
       '<div class="pos"><b>' + (s.saved > 0 ? "+" : "") + U.fmtInt(s.saved) + "</b><span>已攒入</span></div>" +
       '<div><b>' + U.fmtDays(s.recordDays) + "</b><span>打卡天数</span></div>" +
@@ -420,7 +420,7 @@
       '<span><i class="lg-dot" style="background:rgba(255,255,255,0.1)"></i>未记录</span></div></div>' +
 
       '<div class="card"><div class="card-head"><span class="card-title">累计走势与预测</span>' +
-      '<span class="card-note">完成 ' + Math.round(s.progress * 100) + "%</span></div>" +
+      '<span class="card-note">目标 ' + Math.round(s.progress * 100) + "%</span></div>" +
       '<div class="chart-scroll"><canvas id="trendCanvas"></canvas></div>' +
       '<div class="chart-legend"><span><i class="lg-dot line"></i>实际累计</span>' +
       '<span><i class="lg-dot dash"></i>目标线</span>' +
@@ -878,7 +878,8 @@
       "<li><b>日均</b> = 累计攒入 ÷ 已记录天数（起始日到最后录入日，含两端）。</li>" +
       "<li><b>剩余天数</b>：今天已录入则从明天算到截止日；今天还没录入则把今天也算上。</li>" +
       "<li><b>达标需日均</b> = 剩余差额 ÷ 剩余天数。</li>" +
-      "<li><b>预计截止总量</b> = 当前金币 + 日均 × 剩余天数。</li></ul>" +
+      "<li><b>预计截止总量</b> = 当前金币 + 日均 × 剩余天数。</li>" +
+      "<li><b>进度条</b> = 当前金币 ÷ 目标金币（不扣基数）。</li></ul>" +
       "<h3>数据安全</h3>" +
       "<p>所有数据只保存在本机浏览器中，不会上传。清理浏览器数据或更换设备会丢失，建议在「计划 → 数据管理」定期导出 JSON 备份。</p>" +
       "</div>" +
